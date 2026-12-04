@@ -2,67 +2,90 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Dashboard Tamu Undangan — Cacha &amp; Edo (27 Des 2026)</title>
   <style>
     :root {
       --bg-pink: #FFF6FA;
+      --bg-gradient: radial-gradient(circle at top right, #FCE7F3 0%, #FFF6FA 48%, #FFF9FC 100%);
       --surface: #FFFFFF;
       --surface-soft: #FCE7F3;
       --surface-hover: #FFF0F6;
       --border-pink: #F8C8DC;
+      --border-subtle: #FBE0EC;
       --pink-primary: #EC4899;
       --pink-deep: #DB2777;
+      --pink-dark: #9D174D;
       --text-dark: #4A102A;
       --text-muted: #8B4A66;
+      --shadow-sm: 0 4px 14px rgba(219, 39, 119, 0.05);
+      --shadow-md: 0 12px 28px rgba(219, 39, 119, 0.10);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-family: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background: var(--bg-pink);
+      background: var(--bg-gradient);
+      background-color: var(--bg-pink);
       color: var(--text-dark);
-      padding: 20px;
+      min-height: 100vh;
+      padding: clamp(12px, 2.5vw, 24px);
+      line-height: 1.45;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: clamp(12px, 2vw, 18px);
     }
 
     .card {
       background: var(--surface);
       border: 1.5px solid var(--border-pink);
-      border-radius: 18px;
-      padding: 18px 20px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      border-radius: var(--radius-lg);
+      padding: clamp(14px, 2.2vw, 20px);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(219, 39, 119, 0.08);
-      border-color: var(--pink-primary);
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--pink-primary);
+      }
     }
 
+    /* Header */
     .header-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .header-info {
+      flex: 1 1 320px;
     }
 
     .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.06em;
       color: var(--pink-deep);
       text-transform: uppercase;
@@ -70,13 +93,14 @@
     }
 
     .title {
-      font-size: 22px;
+      font-size: clamp(19px, 2.6vw, 24px);
       font-weight: 800;
       color: var(--text-dark);
+      letter-spacing: -0.015em;
     }
 
     .subtitle {
-      font-size: 13px;
+      font-size: clamp(12px, 1.5vw, 13.5px);
       color: var(--text-muted);
       margin-top: 4px;
     }
@@ -85,69 +109,102 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       border: 1.5px solid var(--border-pink);
       background: var(--surface-soft);
       color: var(--text-dark);
-      padding: 9px 14px;
-      border-radius: 12px;
+      padding: 10px 14px;
+      min-height: 40px;
+      border-radius: var(--radius-md);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.16s ease;
     }
 
     .btn:hover {
       background: var(--surface-hover);
       border-color: var(--pink-primary);
-      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
     }
 
     .btn-primary {
-      background: var(--pink-primary);
+      background: linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
       border-color: var(--pink-deep);
       color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
     }
 
     .btn-primary:hover {
       background: var(--pink-deep);
+      color: #FFFFFF;
     }
 
+    .btn-ghost {
+      background: #FFF9FC;
+      color: var(--text-muted);
+    }
+
+    /* Quota Cards */
     .quota-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(10px, 1.8vw, 16px);
     }
 
-    @media (max-width: 820px) {
-      .quota-grid, .guest-grid {
+    @media (max-width: 860px) {
+      .quota-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    .quota-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .quota-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .chip {
       background: var(--surface-soft);
       border: 1px solid var(--border-pink);
-      color: var(--text-dark);
+      color: var(--pink-dark);
       font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
+      font-weight: 800;
+      padding: 3px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .big-num {
-      font-size: 26px;
+      font-size: clamp(22px, 2.5vw, 27px);
       font-weight: 800;
       color: var(--text-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .quota-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .bar-track {
@@ -163,15 +220,34 @@
       height: 100%;
       background: linear-gradient(90deg, var(--pink-primary), var(--pink-deep));
       border-radius: 999px;
-      transition: width 0.25s ease;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .quota-meta {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    /* Sticky Filter & Search Toolbar */
+    .filter-card {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .filter-row {
@@ -179,102 +255,135 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
     }
 
     .filter-label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-muted);
-      min-width: 56px;
+      min-width: 54px;
+    }
+
+    .pill-scroll {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      flex: 1;
     }
 
     .toggle-pill {
       border: 1.5px solid var(--border-pink);
       background: #FFF9FC;
       color: var(--text-dark);
-      padding: 6px 12px;
+      padding: 6px 13px;
+      min-height: 34px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
 
     .toggle-pill:hover {
       background: var(--surface-hover);
       border-color: var(--pink-primary);
-      transform: translateY(-1px);
     }
 
     .toggle-pill.active {
       background: var(--pink-primary);
       border-color: var(--pink-deep);
       color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.22);
     }
 
     .controls-bar {
       display: grid;
-      grid-template-columns: 1fr 220px;
+      grid-template-columns: 1fr 220px auto;
       gap: 10px;
-      margin-top: 6px;
-    }
-
-    @media (max-width: 640px) {
-      .controls-bar {
-        grid-template-columns: 1fr;
-      }
+      margin-top: 12px;
     }
 
     .input, .select {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 12px;
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
       border: 1.5px solid var(--border-pink);
       background: #FFF9FC;
       color: var(--text-dark);
-      font-size: 13px;
+      font-size: 13.5px;
       outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
 
     .input:focus, .select:focus {
       border-color: var(--pink-primary);
       background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
     }
 
+    /* Summary Bar */
     .summary-strip {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--text-muted);
-      padding: 0 4px;
+      padding: 2px 6px;
     }
 
+    .summary-badge {
+      background: var(--surface);
+      border: 1px solid var(--border-pink);
+      padding: 4px 11px;
+      border-radius: 999px;
+      color: var(--text-dark);
+    }
+
+    /* Guest Cards Grid */
     .guest-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(10px, 1.8vw, 15px);
+    }
+
+    .guest-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
     }
 
     .guest-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
+    }
+
+    .guest-info {
+      min-width: 0;
+      flex: 1;
     }
 
     .guest-name {
       font-size: 15px;
       font-weight: 800;
       color: var(--text-dark);
+      word-break: break-word;
     }
 
     .tags {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-top: 6px;
+      margin-top: 7px;
     }
 
     .tag {
@@ -283,19 +392,37 @@
       color: var(--pink-deep);
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
+    }
+
+    .tag-side-wanita {
+      background: #FDF2F8;
+      color: #BE185D;
+    }
+
+    .tag-side-pria {
+      background: #FFF1F2;
+      color: #9F1239;
     }
 
     .status-btn {
       border: 1.5px solid var(--border-pink);
       background: #FFF7FB;
       color: var(--text-dark);
-      padding: 6px 12px;
-      border-radius: 10px;
+      padding: 7px 13px;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .status-btn:hover {
+      border-color: var(--pink-primary);
     }
 
     .status-btn.hadir {
@@ -308,7 +435,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 14px;
+      gap: 10px;
       padding-top: 10px;
       border-top: 1px dashed var(--border-pink);
     }
@@ -316,42 +443,105 @@
     .stepper {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--bg-pink);
       border: 1.5px solid var(--border-pink);
-      border-radius: 10px;
-      padding: 4px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .step-btn {
       border: none;
-      background: transparent;
+      background: var(--surface);
+      border: 1px solid var(--border-pink);
+      border-radius: 7px;
       color: var(--pink-deep);
-      font-size: 15px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
-      padding: 0 4px;
+      transition: background 0.14s ease;
     }
 
-    .del-btn {
+    .step-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .pax-val {
+      min-width: 22px;
+      text-align: center;
+      color: var(--text-dark);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-link-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-size: 12px;
       font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 8px;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .del-btn:hover {
+    .icon-link-btn:hover {
+      background: var(--surface-soft);
       color: var(--pink-deep);
     }
 
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border-pink);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text-dark);
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(74, 16, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(74, 16, 42, 0.35);
+      background: rgba(74, 16, 42, 0.42);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -366,13 +556,14 @@
     .modal {
       background: #FFFFFF;
       border: 1.5px solid var(--border-pink);
-      border-radius: 20px;
-      padding: 20px;
+      border-radius: 22px;
+      padding: 22px;
       width: 100%;
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
+      box-shadow: 0 20px 44px rgba(74, 16, 42, 0.2);
     }
 
     .field-group {
@@ -383,35 +574,87 @@
 
     .field-group label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-muted);
+    }
+
+    /* Mobile Responsive Refinements */
+    @media (max-width: 720px) {
+      .header-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .filter-card {
+        position: static;
+      }
+
+      .filter-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .pill-scroll {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+
+      .pill-scroll::-webkit-scrollbar {
+        display: none;
+      }
+
+      .controls-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .guest-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toast {
+        left: 16px;
+        right: 16px;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="card header-card">
-      <div>
+      <div class="header-info">
         <div class="eyebrow">BKKBN Ballroom • 27 Des 2026</div>
         <div class="title">Dashboard Tamu Undangan — Cacha &amp; Edo</div>
         <div class="subtitle">Kuota Target: 300 Undangan / 600 Pax (Pria 200×2 = 400 Pax • Wanita 100×2 = 200 Pax)</div>
       </div>
       <div class="actions">
-        <button class="btn btn-primary" onclick="openAddModal()">+ Tambah</button>
+        <button class="btn btn-primary" onclick="openGuestModal()">+ Tambah Tamu</button>
         <button class="btn" onclick="copyWaSummary()">Salin WA</button>
         <button class="btn" onclick="exportCsv()">Export CSV</button>
-        <button class="btn" onclick="resetData()">Reset Data</button>
+        <button class="btn btn-ghost" onclick="resetData()">Reset</button>
       </div>
     </div>
 
     <div class="quota-grid" id="quotaGrid"></div>
 
-    <div class="card">
-      <div class="filter-row" id="sideFilters"></div>
-      <div class="filter-row" id="statusFilters"></div>
+    <div class="card filter-card">
+      <div class="filter-group">
+        <div class="filter-row" id="sideFilters"></div>
+        <div class="filter-row" id="statusFilters"></div>
+      </div>
       <div class="controls-bar">
-        <input id="searchInput" class="input" type="text" placeholder="Cari nama tamu, instansi, atau keluarga..." oninput="render()" />
+        <input id="searchInput" class="input" type="search" placeholder="Cari nama tamu, instansi, atau keluarga..." oninput="render()" />
         <select id="categorySelect" class="select" onchange="render()"></select>
+        <button class="btn btn-ghost" id="clearFilterBtn" onclick="clearFilters()" style="display:none;">Reset Filter</button>
       </div>
     </div>
 
@@ -419,9 +662,12 @@
     <div class="guest-grid" id="guestGrid"></div>
   </div>
 
-  <div class="modal-backdrop" id="addModal">
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="guestModal" onclick="if(event.target===this) closeGuestModal()">
     <div class="modal">
-      <div class="title" style="font-size:18px;">Tambah Tamu Baru</div>
+      <div class="title" id="modalTitle" style="font-size:18px;">Tambah Tamu Baru</div>
+      <input type="hidden" id="editGuestId" value="" />
       <div class="field-group">
         <label>Nama Tamu / Keluarga / Instansi</label>
         <input id="newName" class="input" type="text" placeholder="Contoh: Bpk. Budi & Ibu" />
@@ -435,7 +681,13 @@
       </div>
       <div class="field-group">
         <label>Kategori</label>
-        <input id="newCategory" class="input" type="text" value="Keluarga" placeholder="Keluarga / Rekan Kerja / VIP" />
+        <input id="newCategory" class="input" list="categoryOptions" type="text" value="Keluarga" placeholder="Keluarga / Rekan Kerja / VIP" />
+        <datalist id="categoryOptions">
+          <option value="Keluarga"></option>
+          <option value="Rekan Kerja / Teman"></option>
+          <option value="VIP"></option>
+          <option value="Tetangga"></option>
+        </datalist>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="field-group">
@@ -451,8 +703,8 @@
         </div>
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
-        <button class="btn" onclick="closeAddModal()">Batal</button>
-        <button class="btn btn-primary" onclick="saveNewGuest()">Simpan Tamu</button>
+        <button class="btn btn-ghost" onclick="closeGuestModal()">Batal</button>
+        <button class="btn btn-primary" onclick="saveGuestModal()">Simpan</button>
       </div>
     </div>
   </div>
@@ -464,6 +716,15 @@
     let guests = loadGuests();
     let activeSide = "all";
     let activeStatus = "all";
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
 
     function loadGuests() {
       try {
@@ -474,7 +735,7 @@
         }
       } catch (e) {}
       return INITIAL_GUESTS.map((g, idx) => ({
-        id: g.id || (idx + 1),
+        id: g.id || ("guest_" + (idx + 1)),
         name: g.name || "Tamu",
         side: g.side || "pria",
         category: g.category || "Umum",
@@ -508,14 +769,14 @@
 
     function renderFilters() {
       const sideEl = document.getElementById("sideFilters");
-      sideEl.innerHTML = `<span class="filter-label">Pihak:</span>` + sides.map(s =>
+      sideEl.innerHTML = `<span class="filter-label">Pihak:</span><div class="pill-scroll">` + sides.map(s =>
         `<button class="toggle-pill ${activeSide === s.key ? "active" : ""}" onclick="setSide('${s.key}')">${s.label}</button>`
-      ).join("");
+      ).join("") + `</div>`;
 
       const statusEl = document.getElementById("statusFilters");
-      statusEl.innerHTML = `<span class="filter-label">Status:</span>` + getStatuses().map(st =>
+      statusEl.innerHTML = `<span class="filter-label">Status:</span><div class="pill-scroll">` + getStatuses().map(st =>
         `<button class="toggle-pill ${activeStatus === st.key ? "active" : ""}" onclick="setStatus('${st.key}')">${st.label}</button>`
-      ).join("");
+      ).join("") + `</div>`;
 
       const catSelect = document.getElementById("categorySelect");
       const currentVal = catSelect.value || "all";
@@ -523,10 +784,22 @@
       catSelect.innerHTML = `<option value="all">Semua Kategori</option>` + cats.map(c =>
         `<option value="${escapeHtml(c)}" ${currentVal === c ? "selected" : ""}>${escapeHtml(c)}</option>`
       ).join("");
+
+      const q = document.getElementById("searchInput").value.trim();
+      const hasFilter = activeSide !== "all" || activeStatus !== "all" || currentVal !== "all" || q.length > 0;
+      document.getElementById("clearFilterBtn").style.display = hasFilter ? "inline-flex" : "none";
     }
 
     function setSide(k) { activeSide = k; render(); }
     function setStatus(k) { activeStatus = k; render(); }
+
+    function clearFilters() {
+      activeSide = "all";
+      activeStatus = "all";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("categorySelect").value = "all";
+      render();
+    }
 
     function renderQuotas() {
       const sumPax = arr => arr.reduce((a, b) => a + (b.pax || 0), 0);
@@ -578,15 +851,19 @@
       ];
 
       document.getElementById("quotaGrid").innerHTML = cards.map(c => `
-        <div class="card">
-          <div class="quota-top">
-            <span class="eyebrow" style="margin:0">${c.label}</span>
-            <span class="chip">${c.chip}</span>
+        <div class="card quota-card">
+          <div>
+            <div class="quota-top">
+              <span class="eyebrow" style="margin:0">${c.label}</span>
+              <span class="chip">${c.chip}</span>
+            </div>
+            <div class="big-num">${c.big}</div>
+            <div class="quota-sub">${c.sub}</div>
           </div>
-          <div class="big-num">${c.big}</div>
-          <div class="subtitle">${c.sub}</div>
-          <div class="bar-track"><div class="bar-fill" style="width:${c.pct}%"></div></div>
-          <div class="quota-meta"><span>${c.m1}</span><span>${c.m2}</span></div>
+          <div>
+            <div class="bar-track"><div class="bar-fill" style="width:${c.pct}%"></div></div>
+            <div class="quota-meta"><span>${c.m1}</span><span>${c.m2}</span></div>
+          </div>
         </div>
       `).join("");
     }
@@ -619,32 +896,46 @@
       const filteredPax = list.reduce((a, b) => a + (b.pax || 0), 0);
 
       document.getElementById("summaryStrip").innerHTML = `
-        <span>Menampilkan ${list.length} dari ${guests.length} tamu</span>
-        <span>Pax terfilter: ${filteredPax} pax</span>
+        <span>Menampilkan <strong>${list.length}</strong> dari <strong>${guests.length}</strong> tamu</span>
+        <span class="summary-badge">Pax terfilter: ${filteredPax} pax</span>
       `;
 
+      if (list.length === 0) {
+        document.getElementById("guestGrid").innerHTML = `
+          <div class="empty-state">
+            <div style="font-weight:800; font-size:15px; color:var(--text-dark); margin-bottom:4px;">Tidak ada tamu yang cocok</div>
+            <div style="font-size:13px; margin-bottom:12px;">Coba ubah kata kunci pencarian atau reset filter yang aktif.</div>
+            <button class="btn" onclick="clearFilters()">Reset Filter</button>
+          </div>
+        `;
+        return;
+      }
+
       document.getElementById("guestGrid").innerHTML = list.map(g => `
-        <div class="card">
+        <div class="card guest-card">
           <div class="guest-header">
-            <div>
+            <div class="guest-info">
               <div class="guest-name">${escapeHtml(g.name)}</div>
               <div class="tags">
-                <span class="tag">${g.side === "pria" ? "Pria (Edo)" : "Wanita (Cacha)"}</span>
+                <span class="tag ${g.side === "pria" ? "tag-side-pria" : "tag-side-wanita"}">${g.side === "pria" ? "Pria (Edo)" : "Wanita (Cacha)"}</span>
                 <span class="tag">${escapeHtml(g.category)}</span>
               </div>
             </div>
-            <button class="status-btn ${g.status === "hadir" ? "hadir" : ""}" onclick="toggleStatus(${g.id})">
-              ${g.status === "hadir" ? "Hadir" : "Pending"}
+            <button class="status-btn ${g.status === "hadir" ? "hadir" : ""}" onclick="toggleStatus('${g.id}')">
+              ${g.status === "hadir" ? "✓ Hadir" : "Pending"}
             </button>
           </div>
           <div class="guest-footer">
             <div class="stepper">
-              <span style="color:var(--text-muted)">Pax:</span>
-              <button class="step-btn" onclick="changePax(${g.id}, -1)">−</button>
-              <span>${g.pax}</span>
-              <button class="step-btn" onclick="changePax(${g.id}, 1)">+</button>
+              <span style="color:var(--text-muted); font-size:12px;">Pax:</span>
+              <button class="step-btn" aria-label="Kurangi pax" onclick="changePax('${g.id}', -1)">−</button>
+              <span class="pax-val">${g.pax}</span>
+              <button class="step-btn" aria-label="Tambah pax" onclick="changePax('${g.id}', 1)">+</button>
             </div>
-            <button class="del-btn" onclick="deleteGuest(${g.id})">Hapus</button>
+            <div class="card-actions">
+              <button class="icon-link-btn" onclick="openGuestModal('${g.id}')">Edit</button>
+              <button class="icon-link-btn" onclick="deleteGuest('${g.id}')">Hapus</button>
+            </div>
           </div>
         </div>
       `).join("");
@@ -663,40 +954,76 @@
     }
 
     function deleteGuest(id) {
-      if (!confirm("Hapus tamu ini dari daftar?")) return;
+      const target = guests.find(g => g.id === id);
+      if (!target || !confirm(`Hapus "${target.name}" dari daftar?`)) return;
       guests = guests.filter(g => g.id !== id);
       persist();
       render();
+      showToast("Tamu dihapus");
     }
 
-    function openAddModal() {
-      document.getElementById("addModal").classList.add("open");
-      document.getElementById("newName").focus();
+    function openGuestModal(id = null) {
+      const modal = document.getElementById("guestModal");
+      const titleEl = document.getElementById("modalTitle");
+      const idInput = document.getElementById("editGuestId");
+
+      if (id) {
+        const g = guests.find(item => item.id === id);
+        if (!g) return;
+        titleEl.textContent = "Edit Data Tamu";
+        idInput.value = g.id;
+        document.getElementById("newName").value = g.name;
+        document.getElementById("newSide").value = g.side;
+        document.getElementById("newCategory").value = g.category;
+        document.getElementById("newStatus").value = g.status;
+        document.getElementById("newPax").value = g.pax;
+      } else {
+        titleEl.textContent = "Tambah Tamu Baru";
+        idInput.value = "";
+        document.getElementById("newName").value = "";
+        document.getElementById("newSide").value = "pria";
+        document.getElementById("newCategory").value = "Keluarga";
+        document.getElementById("newStatus").value = "pending";
+        document.getElementById("newPax").value = 2;
+      }
+
+      modal.classList.add("open");
+      setTimeout(() => document.getElementById("newName").focus(), 50);
     }
 
-    function closeAddModal() {
-      document.getElementById("addModal").classList.remove("open");
+    function closeGuestModal() {
+      document.getElementById("guestModal").classList.remove("open");
     }
 
-    function saveNewGuest() {
+    function saveGuestModal() {
+      const editId = document.getElementById("editGuestId").value;
       const name = document.getElementById("newName").value.trim();
-      if (!name) return;
+      if (!name) {
+        showToast("Nama tamu wajib diisi");
+        return;
+      }
       const side = document.getElementById("newSide").value;
       const category = document.getElementById("newCategory").value.trim() || "Umum";
       const status = document.getElementById("newStatus").value;
       const pax = Math.max(0, parseInt(document.getElementById("newPax").value || "0", 10));
 
-      guests.unshift({
-        id: Date.now(),
-        name,
-        side,
-        category,
-        status,
-        pax,
-        invites: 1
-      });
-      document.getElementById("newName").value = "";
-      closeAddModal();
+      if (editId) {
+        guests = guests.map(g => g.id === editId ? { ...g, name, side, category, status, pax } : g);
+        showToast("Data tamu diperbarui");
+      } else {
+        guests.unshift({
+          id: "guest_" + Date.now(),
+          name,
+          side,
+          category,
+          status,
+          pax,
+          invites: 1
+        });
+        showToast("Tamu baru ditambahkan");
+      }
+
+      closeGuestModal();
       persist();
       render();
     }
@@ -716,8 +1043,11 @@
         `• Wanita (Cacha): *${sumPax(wanita)} / 200 pax* (${wanita.length} / 100 undangan)`
       ].join("\n");
 
-      navigator.clipboard?.writeText(text);
-      alert("Ringkasan WA berhasil disalin:\n\n" + text);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast("Ringkasan WA tersalin ke clipboard"));
+      } else {
+        alert(text);
+      }
     }
 
     function exportCsv() {
@@ -731,13 +1061,15 @@
       a.download = "tamu-cacha-edo-2026.csv";
       a.click();
       URL.revokeObjectURL(url);
+      showToast("File CSV berhasil diunduh");
     }
 
     function resetData() {
       if (!confirm("Kembalikan ke daftar awal 216 tamu?")) return;
       localStorage.removeItem(STORAGE_KEY);
       guests = loadGuests();
-      render();
+      clearFilters();
+      showToast("Data dikembalikan ke awal");
     }
 
     function render() {
