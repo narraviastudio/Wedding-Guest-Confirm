@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Tamu Undangan — Cacha &amp; Edo (27 Des 2026)</title>
+  <style>
+    :root {
+      --bg-pink: #FFF6FA;
+      --surface: #FFFFFF;
+      --surface-soft: #FCE7F3;
+      --surface-hover: #FFF0F6;
+      --border-pink: #F8C8DC;
+      --pink-primary: #EC4899;
+      --pink-deep: #DB2777;
+      --text-dark: #4A102A;
+      --text-muted: #8B4A66;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-pink);
+      color: var(--text-dark);
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-pink);
+      border-radius: 18px;
+      padding: 18px 20px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(219, 39, 119, 0.08);
+      border-color: var(--pink-primary);
+    }
+
+    .header-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--pink-deep);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1.5px solid var(--border-pink);
+      background: var(--surface-soft);
+      color: var(--text-dark);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--pink-primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--pink-primary);
+      border-color: var(--pink-deep);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--pink-deep);
+    }
+
+    .quota-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .quota-grid, .guest-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quota-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-pink);
+      color: var(--text-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .big-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-pink);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 10px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink-primary), var(--pink-deep));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quota-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 56px;
+    }
+
+    .toggle-pill {
+      border: 1.5px solid var(--border-pink);
+      background: #FFF9FC;
+      color: var(--text-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-pill:hover {
+      background: var(--surface-hover);
+      border-color: var(--pink-primary);
+      transform: translateY(-1px);
+    }
+
+    .toggle-pill.active {
+      background: var(--pink-primary);
+      border-color: var(--pink-deep);
+      color: #FFFFFF;
+    }
+
+    .controls-bar {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .controls-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-pink);
+      background: #FFF9FC;
+      color: var(--text-dark);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--pink-primary);
+      background: #FFFFFF;
+    }
+
+    .summary-strip {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    .guest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .guest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .guest-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .tag {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-pink);
+      color: var(--pink-deep);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .status-btn {
+      border: 1.5px solid var(--border-pink);
+      background: #FFF7FB;
+      color: var(--text-dark);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-btn.hadir {
+      background: var(--pink-primary);
+      border-color: var(--pink-deep);
+      color: #FFFFFF;
+    }
+
+    .guest-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-pink);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-pink);
+      border: 1.5px solid var(--border-pink);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .step-btn {
+      border: none;
+      background: transparent;
+      color: var(--pink-deep);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .del-btn:hover {
+      color: var(--pink-deep);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 16, 42, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 20px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card header-card">
+      <div>
+        <div class="eyebrow">BKKBN Ballroom • 27 Des 2026</div>
+        <div class="title">Dashboard Tamu Undangan — Cacha &amp; Edo</div>
+        <div class="subtitle">Kuota Target: 300 Undangan / 600 Pax (Pria 200×2 = 400 Pax • Wanita 100×2 = 200 Pax)</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="openAddModal()">+ Tambah</button>
+        <button class="btn" onclick="copyWaSummary()">Salin WA</button>
+        <button class="btn" onclick="exportCsv()">Export CSV</button>
+        <button class="btn" onclick="resetData()">Reset Data</button>
+      </div>
+    </div>
+
+    <div class="quota-grid" id="quotaGrid"></div>
+
+    <div class="card">
+      <div class="filter-row" id="sideFilters"></div>
+      <div class="filter-row" id="statusFilters"></div>
+      <div class="controls-bar">
+        <input id="searchInput" class="input" type="text" placeholder="Cari nama tamu, instansi, atau keluarga..." oninput="render()" />
+        <select id="categorySelect" class="select" onchange="render()"></select>
+      </div>
+    </div>
+
+    <div class="summary-strip" id="summaryStrip"></div>
+    <div class="guest-grid" id="guestGrid"></div>
+  </div>
+
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="title" style="font-size:18px;">Tambah Tamu Baru</div>
+      <div class="field-group">
+        <label>Nama Tamu / Keluarga / Instansi</label>
+        <input id="newName" class="input" type="text" placeholder="Contoh: Bpk. Budi & Ibu" />
+      </div>
+      <div class="field-group">
+        <label>Pihak Mempelai</label>
+        <select id="newSide" class="select">
+          <option value="pria">Mempelai Pria (Edo)</option>
+          <option value="wanita">Mempelai Wanita (Cacha)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Kategori</label>
+        <input id="newCategory" class="input" type="text" value="Keluarga" placeholder="Keluarga / Rekan Kerja / VIP" />
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="field-group">
+          <label>Status RSVP</label>
+          <select id="newStatus" class="select">
+            <option value="pending">Pending</option>
+            <option value="hadir">Hadir</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Jumlah Pax</label>
+          <input id="newPax" class="input" type="number" min="0" value="2" />
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+        <button class="btn" onclick="closeAddModal()">Batal</button>
+        <button class="btn btn-primary" onclick="saveNewGuest()">Simpan Tamu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "cacha_edo_guests_2026_v1";
+    const INITIAL_GUESTS = [{"id": "csv_1", "name": "Bapak Sigit (ADNOC)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_2", "name": "Mas Alif (SHELL)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_3", "name": "Mas Rio (SHELL)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_4", "name": "Mas Satria (PERTAMINA)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_5", "name": "Mas Edward (MOTUL)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_6", "name": "Mba Sri (TOTAL)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_7", "name": "Mas Kuta (MOTUL)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_8", "name": "Mas Hery (DELTALUBE)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_9", "name": "Bapak Afuk (BURGARI)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_10", "name": "Kang Hery (VALVOLINE)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_11", "name": "Bapak Sandy (GULF)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_12", "name": "Bapak Lukman (MOBIL)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_13", "name": "Ci Indah (HENZ JAYA)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_14", "name": "Mas Ibnu (HENZ JAYA)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_15", "name": "Mas Reza (SHELL)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_16", "name": "Bapak Eko (FEDERAL)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_17", "name": "Bapak Slamat (FAWWAZ)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_18", "name": "Bapak Pandi (FAWWAZ)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_19", "name": "Bapak Dedi (FAWWAZ)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_20", "name": "Mas Narimo Kr. Jati", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_21", "name": "Agung Jaya Kr. Jati", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_22", "name": "Ci Afo Pd. Gede", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_23", "name": "Feri Pd. Gede", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_24", "name": "Pakde Budi Kranggan", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_25", "name": "Koh Aceng Kranggan", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_26", "name": "Bapak Wahyudi", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_27", "name": "Bapak Agus (Sejahtera 7)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_28", "name": "Bapak Pramono Kranji", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_29", "name": "Haji Amir Cipinang", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_30", "name": "Koh Edi Enjo", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_31", "name": "Bapak Yanto Kharisma Pakmu", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_32", "name": "Bapak Bobi Susanti Megah", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_33", "name": "Nokay Driver", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_34", "name": "Ervan Setiawan", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_35", "name": "Ervin Setiawan", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_36", "name": "Putra", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_37", "name": "Adit", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_38", "name": "Deny Andrian", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_39", "name": "Ramdany", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_40", "name": "Deni (DJM)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_41", "name": "Galang", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_42", "name": "Rommy", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_43", "name": "Rinaldy", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_44", "name": "Bang Ijal", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_45", "name": "Bang Iyus", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_46", "name": "Bang Jukay (Cucur Redihhhh)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 1, "status": "hadir"}, {"id": "csv_47", "name": "Mas Joko / Bokir", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_48", "name": "Allam", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_49", "name": "Bayu", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_50", "name": "Rido", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_51", "name": "Cahyong", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_52", "name": "Amat", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_53", "name": "Wahyu", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_54", "name": "Zulvikar", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_55", "name": "Mas Audi", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_56", "name": "Jaja", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_57", "name": "Rivan", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_58", "name": "Asep", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_59", "name": "Tomy", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_60", "name": "Keino", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_61", "name": "Reza (Demon)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_62", "name": "Rafi (Doms)", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_63", "name": "Nicholas Xboost", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_64", "name": "Irfan Xboost", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_65", "name": "Hari Xboost", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_66", "name": "Mas Woles Xboost", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_67", "name": "Koh Andri Xboost", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_68", "name": "Febry Xboost", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_69", "name": "Dani Xboost", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_70", "name": "Om Ally Car n Fun", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_71", "name": "Kak Rocky Car n Fun", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_72", "name": "Aji", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_73", "name": "Mas Fahri 2stroke", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 1, "status": "hadir"}, {"id": "csv_74", "name": "Aris Halim", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_75", "name": "Om Sudar", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_76", "name": "Om Siswo", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_77", "name": "Eky W.", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_78", "name": "Om Hendro", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_79", "name": "Danang", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_80", "name": "Agan", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "hadir"}, {"id": "csv_81", "name": "Vicky Joy", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_82", "name": "Aby", "side": "pria", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_83", "name": "Willy SJM", "side": "pria", "category": "VIP", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_84", "name": "Allan SJM", "side": "pria", "category": "VIP", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_85", "name": "Rose SJM", "side": "pria", "category": "VIP", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_86", "name": "Ayuk Yati PLG", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_87", "name": "Kak Edward", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_88", "name": "Karti", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_89", "name": "Titin", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 4, "status": "pending"}, {"id": "csv_90", "name": "Yanto", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 7, "status": "pending"}, {"id": "csv_91", "name": "Sony", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 5, "status": "pending"}, {"id": "csv_92", "name": "Andi", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 5, "status": "pending"}, {"id": "csv_93", "name": "Suar", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 3, "status": "pending"}, {"id": "csv_94", "name": "Ratni", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 4, "status": "pending"}, {"id": "csv_95", "name": "Alni", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 4, "status": "pending"}, {"id": "csv_96", "name": "Helin", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 4, "status": "pending"}, {"id": "csv_97", "name": "Isharni", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 5, "status": "pending"}, {"id": "csv_98", "name": "Bi Ning", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_99", "name": "Yulis", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_100", "name": "Reni", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_101", "name": "Suryadi Tj. Jati", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_102", "name": "Yenti Cikupa", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_103", "name": "Abzan", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_104", "name": "Ferly", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_105", "name": "Sony Jasa Marga", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_106", "name": "Zohri", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_107", "name": "Pikri", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_108", "name": "Effendi Linggau", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_109", "name": "Eti Curup", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_110", "name": "Toto", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_111", "name": "Yen", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_112", "name": "Lok", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_113", "name": "Samsul", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_114", "name": "Evi", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_115", "name": "Anot", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 4, "status": "pending"}, {"id": "csv_116", "name": "Izot", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 4, "status": "pending"}, {"id": "csv_117", "name": "Enida", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 4, "status": "pending"}, {"id": "csv_118", "name": "Manaf", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_119", "name": "Syifa", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_120", "name": "Pise", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_121", "name": "Dayat", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_122", "name": "Ita", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_123", "name": "Santi", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 4, "status": "pending"}, {"id": "csv_124", "name": "Willy", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 3, "status": "pending"}, {"id": "csv_125", "name": "Anggra", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_126", "name": "Andi", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_127", "name": "Iwan", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 3, "status": "pending"}, {"id": "csv_128", "name": "Ely", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_129", "name": "Badriah", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 3, "status": "pending"}, {"id": "csv_130", "name": "Ismail MR", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 3, "status": "pending"}, {"id": "csv_131", "name": "Mang Aini", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_132", "name": "Mang Sai", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_133", "name": "Masyati", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_134", "name": "Gilang", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_135", "name": "Angga", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_136", "name": "Neng", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_137", "name": "Cik Ida", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_138", "name": "Mega", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_139", "name": "Iin", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_140", "name": "Hasanadi", "side": "pria", "category": "Keluarga", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_141", "name": "Bapak Fani", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_142", "name": "Bapak Agus", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_143", "name": "Madsarih", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_144", "name": "Lingkar & Suami", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_145", "name": "Mba Yanti", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_146", "name": "Mba Endah", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_147", "name": "Bapak Iwan RT 04", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_148", "name": "Bapak Sugiono RT 008", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_149", "name": "Bapak Rosyid RT 011", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_150", "name": "Bapak Nasir Sugiar RW 001", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_151", "name": "Bidan Cucu", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_152", "name": "Bidan Cici", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_153", "name": "Man Sayur", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_154", "name": "Kumis Sayur", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_155", "name": "Cece Sayur", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_156", "name": "Dona Bukit Mas", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_157", "name": "Brando Bukit Mas", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_158", "name": "Irianto Bukit Mas", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_159", "name": "Dodi Bukit Mas", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_160", "name": "Puji Bukit Mas", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_161", "name": "Ciko Bukit Mas", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_162", "name": "Ogi Bukit Mas", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_163", "name": "Bu Tri Bukit Mas", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_164", "name": "Bapak Kusnandar", "side": "pria", "category": "Tetangga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_165", "name": "Bilqis Tazqia Q. & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_166", "name": "Ajeng Qanita & Suami", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_167", "name": "Ken Motig S. & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_168", "name": "Irmi Chaerunissa H. & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_169", "name": "Viny Fitri & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_170", "name": "Lidya Caroline & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_171", "name": "Mas Nung & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_172", "name": "Shabrina Amalia & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_173", "name": "Prili Ayushandra", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 1, "status": "hadir"}, {"id": "csv_174", "name": "Delicia Salsabilla", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 1, "status": "pending"}, {"id": "csv_175", "name": "Prihatmoko & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_176", "name": "Tegar Satria & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_177", "name": "Fauzi Firmansyah & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_178", "name": "Melati Nurfiktiani & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_179", "name": "Mba Yanti & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_180", "name": "Mba Annisa Aulia & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_181", "name": "Dian Vidiana & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_182", "name": "Dendy Rizky & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_183", "name": "Aqilla Fadilla Haya & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_184", "name": "Fitria Handayani & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_185", "name": "Syaiful Nabawi", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_186", "name": "Mahdi Malik & Pasangan", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_187", "name": "Divani Thalia & Keluarga", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_188", "name": "Shifa Dendy & Keluarga", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 4, "status": "hadir"}, {"id": "csv_189", "name": "Melvin Rose Bluebird", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_190", "name": "Nur Melinda", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_191", "name": "Teh Osa BIJB", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_192", "name": "Teh Mey BIJB", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_193", "name": "Teh Asti BIJB", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_194", "name": "Indrosky", "side": "wanita", "category": "Rekan Kerja / Teman", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_195", "name": "Bapak Yulham Ferdiansyah Roestam & Keluarga", "side": "wanita", "category": "VIP", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_196", "name": "Ibu Rani Fitriawati Tjaja & Keluarga", "side": "wanita", "category": "VIP", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_197", "name": "Ibu Arvhita Dinda Rosena & Keluarga", "side": "wanita", "category": "VIP", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_198", "name": "Bapak Waskita Cahya & Keluarga", "side": "wanita", "category": "VIP", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_199", "name": "Bapak Ryan Ramdhani & Keluarga", "side": "wanita", "category": "VIP", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_200", "name": "Bapak M. Akbar Mahayudana & Keluarga", "side": "wanita", "category": "VIP", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_201", "name": "Bapak Pigar & Keluarga", "side": "wanita", "category": "VIP", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_202", "name": "Bapak Ibnu Sabilhaq & Keluarga", "side": "wanita", "category": "VIP", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_203", "name": "Tante Erna & Om Bambang (Malang)", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_204", "name": "Kak Mira & Keluarga (Malang)", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_205", "name": "Om To & Keluarga (Malang)", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 2, "status": "hadir"}, {"id": "csv_206", "name": "Tante Dite & Keluarga", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_207", "name": "Tante Dini & Keluarga", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_208", "name": "Mama Halim", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 1, "status": "hadir"}, {"id": "csv_209", "name": "Bu Aneng", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 1, "status": "hadir"}, {"id": "csv_210", "name": "Teteh Ika & Kel", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 5, "status": "hadir"}, {"id": "csv_211", "name": "Wa Mun & Kel", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 3, "status": "hadir"}, {"id": "csv_212", "name": "Oki & Kel", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 2, "status": "pending"}, {"id": "csv_213", "name": "Aa Fian & Kel", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 3, "status": "hadir"}, {"id": "csv_214", "name": "Bi Yati", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_215", "name": "Dede Rifat", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 0, "status": "pending"}, {"id": "csv_216", "name": "Kakak Ilham & Kel.", "side": "wanita", "category": "Keluarga", "invites": 1, "pax": 0, "status": "pending"}];
+
+    let guests = loadGuests();
+    let activeSide = "all";
+    let activeStatus = "all";
+
+    function loadGuests() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return INITIAL_GUESTS.map((g, idx) => ({
+        id: g.id || (idx + 1),
+        name: g.name || "Tamu",
+        side: g.side || "pria",
+        category: g.category || "Umum",
+        status: g.status || "pending",
+        pax: Number.isFinite(g.pax) ? g.pax : 0,
+        invites: Number.isFinite(g.invites) ? g.invites : 1
+      }));
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+      } catch (e) {}
+    }
+
+    const sides = [
+      { key: "all", label: "Semua" },
+      { key: "pria", label: "Pria / Edo" },
+      { key: "wanita", label: "Wanita / Cacha" }
+    ];
+
+    function getStatuses() {
+      const zeroCount = guests.filter(g => g.status === "hadir" && (g.pax || 0) === 0).length;
+      return [
+        { key: "all", label: "Semua Status" },
+        { key: "hadir", label: "Hadir" },
+        { key: "pending", label: "Pending" },
+        { key: "zero", label: `Hadir tapi Pax 0 (${zeroCount})` }
+      ];
+    }
+
+    function renderFilters() {
+      const sideEl = document.getElementById("sideFilters");
+      sideEl.innerHTML = `<span class="filter-label">Pihak:</span>` + sides.map(s =>
+        `<button class="toggle-pill ${activeSide === s.key ? "active" : ""}" onclick="setSide('${s.key}')">${s.label}</button>`
+      ).join("");
+
+      const statusEl = document.getElementById("statusFilters");
+      statusEl.innerHTML = `<span class="filter-label">Status:</span>` + getStatuses().map(st =>
+        `<button class="toggle-pill ${activeStatus === st.key ? "active" : ""}" onclick="setStatus('${st.key}')">${st.label}</button>`
+      ).join("");
+
+      const catSelect = document.getElementById("categorySelect");
+      const currentVal = catSelect.value || "all";
+      const cats = Array.from(new Set(guests.map(g => g.category).filter(Boolean))).sort();
+      catSelect.innerHTML = `<option value="all">Semua Kategori</option>` + cats.map(c =>
+        `<option value="${escapeHtml(c)}" ${currentVal === c ? "selected" : ""}>${escapeHtml(c)}</option>`
+      ).join("");
+    }
+
+    function setSide(k) { activeSide = k; render(); }
+    function setStatus(k) { activeStatus = k; render(); }
+
+    function renderQuotas() {
+      const sumPax = arr => arr.reduce((a, b) => a + (b.pax || 0), 0);
+      const sumInv = arr => arr.reduce((a, b) => a + (b.invites || 1), 0);
+
+      const pria = guests.filter(g => g.side === "pria");
+      const wanita = guests.filter(g => g.side === "wanita");
+
+      const totalPax = sumPax(guests);
+      const totalInv = sumInv(guests);
+      const hadirPax = sumPax(guests.filter(g => g.status === "hadir"));
+
+      const priaPax = sumPax(pria);
+      const priaInv = sumInv(pria);
+      const priaHadir = pria.filter(g => g.status === "hadir");
+
+      const wanitaPax = sumPax(wanita);
+      const wanitaInv = sumInv(wanita);
+      const wanitaHadir = wanita.filter(g => g.status === "hadir");
+
+      const cards = [
+        {
+          label: "TOTAL KESELURUHAN",
+          chip: `${Math.round((totalPax / 600) * 100)}%`,
+          big: `${totalPax} / 600 pax`,
+          sub: `${totalInv} / 300 undangan tercatat`,
+          pct: Math.min(100, (totalPax / 600) * 100),
+          m1: `Hadir: ${hadirPax} pax`,
+          m2: `Sisa: ${600 - totalPax} pax`
+        },
+        {
+          label: "MEMPELAI PRIA (EDO)",
+          chip: "200×2 = 400",
+          big: `${priaPax} / 400 pax`,
+          sub: `${priaInv} / 200 undangan tercatat`,
+          pct: Math.min(100, (priaPax / 400) * 100),
+          m1: `Hadir: ${priaHadir.length} und (${sumPax(priaHadir)} pax)`,
+          m2: `Sisa: ${400 - priaPax} pax`
+        },
+        {
+          label: "MEMPELAI WANITA (CACHA)",
+          chip: "100×2 = 200",
+          big: `${wanitaPax} / 200 pax`,
+          sub: `${wanitaInv} / 100 undangan tercatat`,
+          pct: Math.min(100, (wanitaPax / 200) * 100),
+          m1: `Hadir: ${wanitaHadir.length} und (${sumPax(wanitaHadir)} pax)`,
+          m2: `Sisa: ${200 - wanitaPax} pax`
+        }
+      ];
+
+      document.getElementById("quotaGrid").innerHTML = cards.map(c => `
+        <div class="card">
+          <div class="quota-top">
+            <span class="eyebrow" style="margin:0">${c.label}</span>
+            <span class="chip">${c.chip}</span>
+          </div>
+          <div class="big-num">${c.big}</div>
+          <div class="subtitle">${c.sub}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${c.pct}%"></div></div>
+          <div class="quota-meta"><span>${c.m1}</span><span>${c.m2}</span></div>
+        </div>
+      `).join("");
+    }
+
+    function getFilteredGuests() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categorySelect").value;
+
+      return guests.filter(g => {
+        if (activeSide !== "all" && g.side !== activeSide) return false;
+        if (activeStatus === "hadir" && g.status !== "hadir") return false;
+        if (activeStatus === "pending" && g.status !== "pending") return false;
+        if (activeStatus === "zero" && !(g.status === "hadir" && (g.pax || 0) === 0)) return false;
+        if (cat !== "all" && g.category !== cat) return false;
+        if (q && !g.name.toLowerCase().includes(q) && !g.category.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderGuests() {
+      const list = getFilteredGuests();
+      const filteredPax = list.reduce((a, b) => a + (b.pax || 0), 0);
+
+      document.getElementById("summaryStrip").innerHTML = `
+        <span>Menampilkan ${list.length} dari ${guests.length} tamu</span>
+        <span>Pax terfilter: ${filteredPax} pax</span>
+      `;
+
+      document.getElementById("guestGrid").innerHTML = list.map(g => `
+        <div class="card">
+          <div class="guest-header">
+            <div>
+              <div class="guest-name">${escapeHtml(g.name)}</div>
+              <div class="tags">
+                <span class="tag">${g.side === "pria" ? "Pria (Edo)" : "Wanita (Cacha)"}</span>
+                <span class="tag">${escapeHtml(g.category)}</span>
+              </div>
+            </div>
+            <button class="status-btn ${g.status === "hadir" ? "hadir" : ""}" onclick="toggleStatus(${g.id})">
+              ${g.status === "hadir" ? "Hadir" : "Pending"}
+            </button>
+          </div>
+          <div class="guest-footer">
+            <div class="stepper">
+              <span style="color:var(--text-muted)">Pax:</span>
+              <button class="step-btn" onclick="changePax(${g.id}, -1)">−</button>
+              <span>${g.pax}</span>
+              <button class="step-btn" onclick="changePax(${g.id}, 1)">+</button>
+            </div>
+            <button class="del-btn" onclick="deleteGuest(${g.id})">Hapus</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleStatus(id) {
+      guests = guests.map(g => g.id === id ? { ...g, status: g.status === "hadir" ? "pending" : "hadir" } : g);
+      persist();
+      render();
+    }
+
+    function changePax(id, delta) {
+      guests = guests.map(g => g.id === id ? { ...g, pax: Math.max(0, (g.pax || 0) + delta) } : g);
+      persist();
+      render();
+    }
+
+    function deleteGuest(id) {
+      if (!confirm("Hapus tamu ini dari daftar?")) return;
+      guests = guests.filter(g => g.id !== id);
+      persist();
+      render();
+    }
+
+    function openAddModal() {
+      document.getElementById("addModal").classList.add("open");
+      document.getElementById("newName").focus();
+    }
+
+    function closeAddModal() {
+      document.getElementById("addModal").classList.remove("open");
+    }
+
+    function saveNewGuest() {
+      const name = document.getElementById("newName").value.trim();
+      if (!name) return;
+      const side = document.getElementById("newSide").value;
+      const category = document.getElementById("newCategory").value.trim() || "Umum";
+      const status = document.getElementById("newStatus").value;
+      const pax = Math.max(0, parseInt(document.getElementById("newPax").value || "0", 10));
+
+      guests.unshift({
+        id: Date.now(),
+        name,
+        side,
+        category,
+        status,
+        pax,
+        invites: 1
+      });
+      document.getElementById("newName").value = "";
+      closeAddModal();
+      persist();
+      render();
+    }
+
+    function copyWaSummary() {
+      const sumPax = arr => arr.reduce((a, b) => a + (b.pax || 0), 0);
+      const pria = guests.filter(g => g.side === "pria");
+      const wanita = guests.filter(g => g.side === "wanita");
+      const totalPax = sumPax(guests);
+      const hadirPax = sumPax(guests.filter(g => g.status === "hadir"));
+
+      const text = [
+        "*Update Tamu Undangan — Cacha & Edo (27 Des 2026)*",
+        `• Total Tercatat: *${totalPax} / 600 pax* (${guests.length} / 300 undangan)`,
+        `• Total Hadir: *${hadirPax} pax* | Sisa Kuota: *${600 - totalPax} pax*`,
+        `• Pria (Edo): *${sumPax(pria)} / 400 pax* (${pria.length} / 200 undangan)`,
+        `• Wanita (Cacha): *${sumPax(wanita)} / 200 pax* (${wanita.length} / 100 undangan)`
+      ].join("\n");
+
+      navigator.clipboard?.writeText(text);
+      alert("Ringkasan WA berhasil disalin:\n\n" + text);
+    }
+
+    function exportCsv() {
+      const rows = [["Nama", "Pihak", "Kategori", "Status", "Pax"]];
+      guests.forEach(g => rows.push([g.name, g.side, g.category, g.status, g.pax]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tamu-cacha-edo-2026.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetData() {
+      if (!confirm("Kembalikan ke daftar awal 216 tamu?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      guests = loadGuests();
+      render();
+    }
+
+    function render() {
+      renderFilters();
+      renderQuotas();
+      renderGuests();
+    }
+
+    render();
+  </script>
+</body>
+</html>
